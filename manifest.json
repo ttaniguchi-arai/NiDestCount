@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "NiDestCount",
+  "version": "0.1.0",
+  "description": "Chrome and Edge extension for counting selected NI Collabo destinations",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://niconsul.com/*",
+    "https://*.niconsul.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "NiDestCount",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://niconsul.com/*/ni/niware/circleindex/index.php*",
+        "https://*.niconsul.com/*/ni/niware/circleindex/index.php*"
+      ],
+      "all_frames": true,
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
